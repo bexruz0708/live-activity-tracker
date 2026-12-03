@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Activity Tracker</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header id="header"></header>
+
+  <main>
+    <section class="card">
+      <div class="tabs">
+        <button type="button" id="tab-login" data-i18n="tab_login"></button>
+        <button type="button" id="tab-register" data-i18n="tab_register"></button>
+      </div>
+
+      <h1 id="form-title"></h1>
+
+      <form id="form" novalidate>
+        <label for="username" data-i18n="label_username"></label>
+        <input type="text" id="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="20">
+
+        <label for="password" data-i18n="label_password"></label>
+        <input type="password" id="password" autocomplete="current-password" maxlength="100">
+
+        <div id="hints" class="muted" hidden>
+          <p data-i18n="hint_username"></p>
+          <p data-i18n="hint_password"></p>
+        </div>
+
+        <p id="message" class="error" role="alert"></p>
+        <button type="submit" id="submit" class="btn"></button>
+      </form>
+    </section>
+
+    <p class="muted" data-i18n="privacy_note"></p>
+  </main>
+
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/login.js"></script>
+</body>
+</html>

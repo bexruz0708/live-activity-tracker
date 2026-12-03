@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Activity Tracker</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <header id="header"></header>
+
+  <main>
+    <section class="card">
+      <h1 data-i18n="record_title"></h1>
+      <p class="muted" data-i18n="record_intro"></p>
+
+      <div id="tiles" class="tiles"></div>
+
+      <button type="button" id="btn" class="btn"></button>
+
+      <div class="status" aria-live="polite">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text"></span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="dataset_title"></h2>
+      <div id="dataset"></div>
+      <p id="dataset-people" class="muted"></p>
+    </section>
+
+    <p class="muted" data-i18n="privacy_note"></p>
+  </main>
+
+  <script src="/static/js/i18n.js"></script>
+  <script src="/static/js/common.js"></script>
+  <script src="/static/js/sensor.js"></script>
+  <script src="/static/js/record.js"></script>
+</body>
+</html>
