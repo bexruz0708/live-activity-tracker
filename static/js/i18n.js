@@ -3,6 +3,7 @@
 
 const I18N = {
   uz: {
+    dataset_mine: "Sizning yozuvlaringiz: {list}",
     err_no_movement: "Telefon deyarli qimirlamayapti. Bu faoliyat uchun harakat kerak: yuring yoki zinadan yuring, keyin Start bosing.",
     err_too_much_movement: "Telefon juda qattiq qimirlayapti. O'tirish yoki turish uchun telefonni tinch ushlang.",
     live_summary_title: "Jonli rejim xulosasi",
@@ -75,7 +76,7 @@ const I18N = {
     st_no_sensor: "Sensor ma'lumoti deyarli kelmayapti. Sahifa HTTPS orqali ochilganini va ruxsat berilganini tekshiring.",
     st_perm_denied: "Sensor ruxsati berilmadi.",
     st_rejected: "Server rad etdi: {msg}",
-    dataset_title: "Hozirgacha yig'ilgan ma'lumot",
+    dataset_title: "Yig'ilgan ma'lumot (hamma foydalanuvchilar)",
     dataset_people: "Qatnashgan odamlar: {n}",
 
     history_title: "Mening yozuvlarim",
@@ -89,6 +90,7 @@ const I18N = {
   },
 
   ru: {
+    dataset_mine: "Ваши записи: {list}",
     err_no_movement: "Телефон почти не двигается. Для этой активности нужно движение: идите или поднимайтесь по лестнице.",
     err_too_much_movement: "Телефон слишком сильно двигается. Для сидения или стояния держите телефон спокойно.",
     live_summary_title: "Итоги живого режима",
@@ -161,7 +163,7 @@ const I18N = {
     st_no_sensor: "Данные сенсора почти не поступают. Проверьте, что страница открыта по HTTPS и доступ разрешён.",
     st_perm_denied: "Доступ к сенсору не разрешён.",
     st_rejected: "Сервер отклонил: {msg}",
-    dataset_title: "Собранные данные",
+    dataset_title: "Собранные данные (все пользователи)",
     dataset_people: "Участвовало людей: {n}",
 
     history_title: "Мои записи",
@@ -175,6 +177,7 @@ const I18N = {
   },
 
   en: {
+    dataset_mine: "Your recordings: {list}",
     err_no_movement: "The phone is barely moving. This activity needs movement: walk or take the stairs, then press Start.",
     err_too_much_movement: "The phone is moving too much. Hold it still for sitting or standing.",
     live_summary_title: "Live summary",
@@ -247,7 +250,7 @@ const I18N = {
     st_no_sensor: "Almost no sensor data. Check that the page is opened over HTTPS and permission is granted.",
     st_perm_denied: "Sensor permission was denied.",
     st_rejected: "Server rejected: {msg}",
-    dataset_title: "Data collected so far",
+    dataset_title: "Data collected (all users)",
     dataset_people: "People who took part: {n}",
 
     history_title: "My recordings",

@@ -46,6 +46,8 @@ function buildTiles() {
   });
 }
 
+let mine = {};       // shu foydalanuvchining har faoliyat bo'yicha oynalari
+
 function renderDataset() {
   if (!dataset) return;
   const box = $("dataset");
@@ -69,12 +71,20 @@ function renderDataset() {
   });
 
   $("dataset-people").textContent = t("dataset_people", { n: dataset.users });
+
+  // Shu foydalanuvchining o'zi yozgani (yuqoridagi sonlar HAMMA foydalanuvchilar yig'indisi)
+  const mineText = ACTIVITIES.map((a) => ACTIVITY_ICONS[a] + " " + (mine[a] || 0)).join("  ·  ");
+  $("dataset-mine").textContent = t("dataset_mine", { list: mineText });
 }
 
 async function loadDataset() {
-  const result = await api("/api/stats");
-  if (result.ok) {
-    dataset = result.data;
+  const [stats, sessions] = await Promise.all([api("/api/stats"), api("/api/my/sessions")]);
+  if (sessions.ok) {
+    mine = {};
+    for (const s of sessions.data.sessions) mine[s.label] = (mine[s.label] || 0) + s.windows;
+  }
+  if (stats.ok) {
+    dataset = stats.data;
     renderDataset();
   }
 }
