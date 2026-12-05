@@ -3,6 +3,8 @@
 
 const I18N = {
   uz: {
+    err_no_movement: "Telefon deyarli qimirlamayapti. Bu faoliyat uchun harakat kerak: yuring yoki zinadan yuring, keyin Start bosing.",
+    err_too_much_movement: "Telefon juda qattiq qimirlayapti. O'tirish yoki turish uchun telefonni tinch ushlang.",
     live_summary_title: "Jonli rejim xulosasi",
     live_summary_note: "Jonli sahifadagi bashoratlardan hisoblanadi. Qadam va masofa taxminiy (≈).",
     live_summary_empty: "Hali jonli rejim ma'lumoti yo'q. Jonli sahifada Start bosing.",
@@ -87,6 +89,8 @@ const I18N = {
   },
 
   ru: {
+    err_no_movement: "Телефон почти не двигается. Для этой активности нужно движение: идите или поднимайтесь по лестнице.",
+    err_too_much_movement: "Телефон слишком сильно двигается. Для сидения или стояния держите телефон спокойно.",
     live_summary_title: "Итоги живого режима",
     live_summary_note: "Считается по предсказаниям на странице «Онлайн». Шаги и расстояние приблизительные (≈).",
     live_summary_empty: "Данных живого режима пока нет. Нажмите «Старт» на странице «Онлайн».",
@@ -171,6 +175,8 @@ const I18N = {
   },
 
   en: {
+    err_no_movement: "The phone is barely moving. This activity needs movement: walk or take the stairs, then press Start.",
+    err_too_much_movement: "The phone is moving too much. Hold it still for sitting or standing.",
     live_summary_title: "Live summary",
     live_summary_note: "Calculated from predictions on the Live page. Steps and distance are estimates (≈).",
     live_summary_empty: "No live data yet. Press Start on the Live page.",

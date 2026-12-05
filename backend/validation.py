@@ -5,6 +5,8 @@ foydalanuvchi tilida ko'rsatadi. Bu fayl ham FastAPI'ga bog'liq emas.
 """
 import math
 
+import numpy as np
+
 from backend import config
 
 
@@ -42,3 +44,27 @@ def check_window(samples: list[list[float]]) -> float:
     if sample_rate < config.MIN_RATE_HZ:
         raise InvalidWindow("rate_too_low")
     return sample_rate
+
+
+# Tanlangan faoliyat harakatga mos kelishini tekshirish. Chegaralar ataylab YUMSHOQ: faqat aniq nomutanosiblik
+# (telefon stol ustida turibdi, lekin "zinadan chiqish" tanlangan) rad etiladi, chegaradagi holatlar o'tadi.
+MOVING = {"walking", "stairs_up", "stairs_down"}
+STILL = {"sitting", "standing"}
+MIN_MOVING_STD = 0.3        # m/s^2: tinch telefonda ~0.02-0.1, yurganda 1 dan yuqori
+MAX_STILL_STD = 3.0         # m/s^2: o'tirganda/turganda bunchalik silkinish bo'lmaydi
+
+
+def movement_strength(samples: list[list[float]]) -> float:
+    """Tezlanish kattaligining standart og'ishi: telefon qanchalik qimirlayotganini ko'rsatadi.
+    Og'irlik kuchi (doimiy ~9.8) ayriladi, shuning uchun telefon qanday ushlanishiga bog'liq emas."""
+    xyz = np.asarray(samples, dtype=float)[:, 1:4]
+    return float(np.linalg.norm(xyz, axis=1).std())
+
+
+def check_label_matches(samples: list[list[float]], label: str) -> None:
+    """Yozish rejimida: foydalanuvchi tanlagan faoliyat sensor ma'lumotiga umuman mos kelmasa, rad etadi."""
+    strength = movement_strength(samples)
+    if label in MOVING and strength < MIN_MOVING_STD:
+        raise InvalidWindow("no_movement")
+    if label in STILL and strength > MAX_STILL_STD:
+        raise InvalidWindow("too_much_movement")

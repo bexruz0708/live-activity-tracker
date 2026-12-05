@@ -1,4 +1,5 @@
 """API sinovi: haqiqiy HTTP so'rovlar (server ishga tushirmasdan). Uchun: pip install -r requirements-dev.txt"""
+import math
 import pytest
 
 pytest.importorskip("fastapi")
@@ -18,8 +19,9 @@ def client(tmp_path, monkeypatch):
         yield c
 
 
-def good_window(n=100):
-    return [[i * 20.0, 0.1, 0.2, 9.8] for i in range(n)]
+def good_window(n=100, shake=1.5):
+    """To'g'ri oyna. shake=0 bo'lsa telefon qimirlamaydi (stol ustida)."""
+    return [[i * 20.0, 0.1, 0.2, 9.8 + shake * math.sin(i / 4)] for i in range(n)]
 
 
 def register(client, username="Ali_01", password="secret123"):
@@ -160,3 +162,17 @@ def test_my_summary_uses_corrected_label(trained_client):
     days = client.get("/api/my/summary", headers=h).json()["days"]
     assert len(days) == 1 and days[0]["seconds"] == {"walking": 6}      # 3 oyna x 2 soniya, tuzatilgan label
     assert client.get("/api/my/summary").status_code == 401
+
+
+def test_still_phone_cannot_be_saved_as_stairs(client):
+    h = register(client, "Still_01")
+    r = post_window(client, h, label="stairs_up", samples=good_window(shake=0.0))
+    assert r.status_code == 400 and r.json()["detail"] == "no_movement"
+    assert client.get("/api/my/sessions", headers=h).json()["sessions"] == []     # hech narsa saqlanmadi
+
+
+def test_shaking_phone_cannot_be_saved_as_sitting(client):
+    h = register(client, "Shake_01")
+    r = post_window(client, h, label="sitting", samples=good_window(shake=8.0))
+    assert r.status_code == 400 and r.json()["detail"] == "too_much_movement"
+    assert post_window(client, h, label="sitting", samples=good_window(shake=0.0)).status_code == 200

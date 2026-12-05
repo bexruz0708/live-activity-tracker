@@ -12,6 +12,7 @@ router = APIRouter(prefix="/api")
 def save_window(w: WindowIn, user: dict = Depends(current_user)):
     try:
         sample_rate = validation.check_window(w.samples)
+        validation.check_label_matches(w.samples, w.label)   # telefon qimirlamayotgan bo'lsa 'zinadan chiqish' yozilmasin
     except validation.InvalidWindow as e:
         raise HTTPException(status_code=400, detail=e.code)
 
