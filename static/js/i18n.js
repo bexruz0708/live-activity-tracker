@@ -3,6 +3,14 @@
 
 const I18N = {
   uz: {
+    live_summary_title: "Jonli rejim xulosasi",
+    live_summary_note: "Jonli sahifadagi bashoratlardan hisoblanadi. Qadam va masofa taxminiy (≈).",
+    live_summary_empty: "Hali jonli rejim ma'lumoti yo'q. Jonli sahifada Start bosing.",
+    dur_sec: "{s} son",
+    dur_min: "{m} daq",
+    dur_min_sec: "{m} daq {s} son",
+    live_steps: "≈ {n} qadam",
+    live_distance: "≈ {m} m",
     nav_live: "Jonli",
     live_title: "Jonli aniqlash",
     live_intro: "Start bosing va telefonni odatdagidek ushlang. Model har 2 soniyada nima qilayotganingizni aytadi.",
@@ -79,6 +87,14 @@ const I18N = {
   },
 
   ru: {
+    live_summary_title: "Итоги живого режима",
+    live_summary_note: "Считается по предсказаниям на странице «Онлайн». Шаги и расстояние приблизительные (≈).",
+    live_summary_empty: "Данных живого режима пока нет. Нажмите «Старт» на странице «Онлайн».",
+    dur_sec: "{s} с",
+    dur_min: "{m} мин",
+    dur_min_sec: "{m} мин {s} с",
+    live_steps: "≈ {n} шагов",
+    live_distance: "≈ {m} м",
     nav_live: "Онлайн",
     live_title: "Определение в реальном времени",
     live_intro: "Нажмите «Старт» и держите телефон как обычно. Модель каждые 2 секунды говорит, что вы делаете.",
@@ -155,6 +171,14 @@ const I18N = {
   },
 
   en: {
+    live_summary_title: "Live summary",
+    live_summary_note: "Calculated from predictions on the Live page. Steps and distance are estimates (≈).",
+    live_summary_empty: "No live data yet. Press Start on the Live page.",
+    dur_sec: "{s} s",
+    dur_min: "{m} min",
+    dur_min_sec: "{m} min {s} s",
+    live_steps: "≈ {n} steps",
+    live_distance: "≈ {m} m",
     nav_live: "Live",
     live_title: "Live recognition",
     live_intro: "Press Start and hold your phone as usual. Every 2 seconds the model says what you are doing.",

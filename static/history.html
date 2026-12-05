@@ -12,31 +12,24 @@
 
   <main>
     <section class="card">
-      <h1 data-i18n="record_title"></h1>
-      <p class="muted" data-i18n="record_intro"></p>
-
-      <div id="tiles" class="tiles"></div>
-
-      <button type="button" id="btn" class="btn"></button>
-
-      <div class="status" aria-live="polite">
-        <span id="status-dot" class="dot"></span>
-        <span id="status-text"></span>
-      </div>
+      <h1 data-i18n="history_title"></h1>
+      <div id="summary" class="stat-grid"></div>
     </section>
 
     <section class="card">
-      <h2 data-i18n="dataset_title"></h2>
-      <div id="dataset"></div>
-      <p id="dataset-people" class="muted"></p>
+      <h2 data-i18n="live_summary_title"></h2>
+      <p class="muted" data-i18n="live_summary_note"></p>
+      <div id="live-summary"></div>
     </section>
 
-    <p class="muted" data-i18n="privacy_note"></p>
+    <section class="card">
+      <h2 data-i18n="sessions_title"></h2>
+      <div id="sessions"></div>
+    </section>
   </main>
 
   <script src="/static/js/i18n.js"></script>
   <script src="/static/js/common.js"></script>
-  <script src="/static/js/sensor.js"></script>
-  <script src="/static/js/record.js"></script>
+  <script src="/static/js/history.js"></script>
 </body>
 </html>

@@ -75,6 +75,7 @@ def run(db_path=None, models_dir=None, log_dir=None, release=False, version=None
     say = (lambda *args: None) if quiet else print
     if db_path:
         config.DB_PATH = str(db_path)
+        config.DATABASE_URL = ""          # --db berilsa, har doim shu SQLite fayl (Postgres emas)
     models_dir = Path(models_dir or config.MODELS_DIR)
     log_dir = Path(log_dir or config.DOCS_DIR)
     database.init_db()

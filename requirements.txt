@@ -5,3 +5,4 @@ pandas
 joblib
 python-dotenv
 tzdata
+psycopg[binary]

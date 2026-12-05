@@ -202,3 +202,5 @@ input:focus-visible, select:focus-visible, button:focus-visible {
 .chip:hover { border-color: var(--accent); }
 #probs { margin-bottom: 12px; }
 .btn.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); margin-bottom: 8px; }
+
+.summary-line { margin: 4px 0 14px; font-weight: 600; }

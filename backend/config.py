@@ -21,6 +21,9 @@ EXPORT_DIR = BASE_DIR / "exports"                                     # Colab uc
 _db_path = Path(os.getenv("DB_PATH", "data.db"))
 DB_PATH = str(_db_path if _db_path.is_absolute() else BASE_DIR / _db_path)
 
+# Postgres (ixtiyoriy). Bo'sh bo'lsa SQLite (DB_PATH) ishlatiladi. Render'da shu o'zgaruvchini qo'yasiz.
+DATABASE_URL = os.getenv("DATABASE_URL", "").strip()
+
 # --- Vaqt: handbook talabi bo'yicha hamma vaqt Toshkent vaqtida yoziladi ---
 TZ = ZoneInfo("Asia/Tashkent")
 

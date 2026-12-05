@@ -22,6 +22,7 @@ from ml.features import FEATURE_NAMES, WindowFeatures
 def export(out_dir=None, db_path=None) -> tuple[Path, Path] | None:
     if db_path:
         config.DB_PATH = str(db_path)
+        config.DATABASE_URL = ""
     out = Path(out_dir or config.EXPORT_DIR)
     database.init_db()
     df = mldata.load_windows()

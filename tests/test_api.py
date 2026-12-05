@@ -147,3 +147,16 @@ def test_predict_logs_and_labels(trained_client):
     steal = client.post("/api/predictions/label", json={"ids": ids, "label": "sitting"}, headers=other)
     assert steal.json()["updated"] == 0                      # boshqaning bashoratini belgilab bo'lmaydi
     assert client.post("/api/predict", json={"session_id": "session-0001", "samples": good_window()}).status_code == 401
+
+
+def test_my_summary_uses_corrected_label(trained_client):
+    client, windows = trained_client
+    h = register(client, "Summ_01")
+    ids = []
+    for w in windows[:3]:
+        r = client.post("/api/predict", json={"session_id": "session-0002", "samples": w["samples"]}, headers=h)
+        ids.append(r.json()["id"])
+    client.post("/api/predictions/label", json={"ids": ids, "label": "walking"}, headers=h)
+    days = client.get("/api/my/summary", headers=h).json()["days"]
+    assert len(days) == 1 and days[0]["seconds"] == {"walking": 6}      # 3 oyna x 2 soniya, tuzatilgan label
+    assert client.get("/api/my/summary").status_code == 401

@@ -103,6 +103,7 @@ def make_windows(n_people=6, sessions=3, windows_per_session=15, seed=0):
 def write_db(db_path, **kwargs) -> int:
     """Sun'iy oynalarni (alohida) bazaga yozadi. Nechta oyna yozilganini qaytaradi."""
     config.DB_PATH = str(db_path)
+    config.DATABASE_URL = ""   # sun'iy ma'lumot hech qachon Postgres'ga yozilmasin
     database.init_db()
     rows = make_windows(**kwargs)
     for r in rows:

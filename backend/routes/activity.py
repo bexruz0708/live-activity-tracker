@@ -1,7 +1,7 @@
 """Faoliyat ma'lumotlari: oynani saqlash, umumiy statistika, mening sessiyalarim."""
 from fastapi import APIRouter, Depends, HTTPException
 
-from backend import database, devices, validation
+from backend import database, devices, summary, validation
 from backend.deps import current_user
 from backend.schemas import WindowIn
 
@@ -28,3 +28,9 @@ def stats():
 @router.get("/my/sessions")
 def my_sessions(user: dict = Depends(current_user)):
     return {"sessions": database.user_sessions(user["user_id"])}
+
+
+@router.get("/my/summary")
+def my_summary(user: dict = Depends(current_user)):
+    """Jonli rejim xulosasi: kunlar bo'yicha har faoliyat vaqti va taxminiy qadam/masofa."""
+    return {"days": summary.summarize(database.live_activity_by_day(user["user_id"]))}
