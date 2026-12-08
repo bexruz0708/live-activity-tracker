@@ -1,0 +1,350 @@
+{
+  "version": 2,
+  "created_at": "2026-12-08T21:12:01+05:00",
+  "status": "release",
+  "model": {
+    "name": "smart_threshold",
+    "description": "Smart baseline: one threshold on movement strength (mag_std)",
+    "pipeline_steps": [
+      "features",
+      "clf"
+    ],
+    "classes": [
+      "sitting",
+      "stairs_down",
+      "stairs_up",
+      "standing",
+      "walking"
+    ],
+    "features": [
+      "x_mean",
+      "x_std",
+      "x_min",
+      "x_max",
+      "y_mean",
+      "y_std",
+      "y_min",
+      "y_max",
+      "z_mean",
+      "z_std",
+      "z_min",
+      "z_max",
+      "mag_mean",
+      "mag_std",
+      "mag_min",
+      "mag_max",
+      "mag_mad",
+      "corr_xy",
+      "corr_xz",
+      "corr_yz",
+      "vert_std",
+      "vert_min",
+      "vert_max",
+      "vert_skew",
+      "horiz_mean",
+      "horiz_std",
+      "vert_band_0_5_1_5",
+      "vert_band_1_5_2_5",
+      "vert_band_2_5_4_0",
+      "vert_band_4_0_10_0",
+      "vert_dom_freq"
+    ]
+  },
+  "data": {
+    "n_windows": 754,
+    "n_people": 5,
+    "n_sessions": 21,
+    "date_range": [
+      "2026-12-05T19:27:51+05:00",
+      "2026-12-08T15:50:48+05:00"
+    ],
+    "windows_per_activity": {
+      "sitting": 269,
+      "walking": 179,
+      "stairs_up": 152,
+      "stairs_down": 81,
+      "standing": 73
+    },
+    "phone_models": {
+      "iPhone": 738,
+      "SM-G986N": 16
+    },
+    "sample_rate_hz": {
+      "min": 23.701462430660612,
+      "max": 60.91370558375635
+    },
+    "train_windows": 738,
+    "train_people": 4,
+    "test_windows": 16,
+    "test_people": 1
+  },
+  "split": "by person; roles assigned once and stored in the database (user_split); the model is trained on 'train' people only",
+  "cv": {
+    "method": "GroupKFold by person, 4 folds, training people only",
+    "selected": "smart_threshold",
+    "results": {
+      "dummy": {
+        "macro_f1_mean": 0.266231839574381,
+        "macro_f1_std": 0.42396319012536876,
+        "accuracy_mean": 0.28995535714285714,
+        "n_splits": 4
+      },
+      "smart_threshold": {
+        "macro_f1_mean": 0.4383895671781334,
+        "macro_f1_std": 0.35960731716146965,
+        "accuracy_mean": 0.5763830532212885,
+        "n_splits": 4
+      },
+      "knn_k5": {
+        "macro_f1_mean": 0.21484338154495147,
+        "macro_f1_std": 0.15744929883164205,
+        "accuracy_mean": 0.3709792250233427,
+        "n_splits": 4
+      },
+      "knn_k15": {
+        "macro_f1_mean": 0.2146587465371806,
+        "macro_f1_std": 0.15878821626268957,
+        "accuracy_mean": 0.36442722922502335,
+        "n_splits": 4
+      },
+      "tree_d4": {
+        "macro_f1_mean": 0.36439916238755354,
+        "macro_f1_std": 0.3697627602860846,
+        "accuracy_mean": 0.5485469187675069,
+        "n_splits": 4
+      },
+      "tree_d8": {
+        "macro_f1_mean": 0.12084168413334218,
+        "macro_f1_std": 0.07005869517686218,
+        "accuracy_mean": 0.3093852124183007,
+        "n_splits": 4
+      },
+      "gaussian_nb": {
+        "macro_f1_mean": 0.1713147284207842,
+        "macro_f1_std": 0.12167415621977608,
+        "accuracy_mean": 0.2323062558356676,
+        "n_splits": 4
+      }
+    }
+  },
+  "random_split_macro_f1": 0.2726858524338649,
+  "test": {
+    "macro_f1": 1.0,
+    "accuracy": 1.0,
+    "per_class": {
+      "sitting": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 16
+      }
+    },
+    "labels": [
+      "sitting"
+    ],
+    "confusion_matrix": [
+      [
+        16
+      ]
+    ]
+  },
+  "test_all_candidates": {
+    "dummy": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "per_class": {
+        "sitting": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 16
+        }
+      },
+      "labels": [
+        "sitting"
+      ],
+      "confusion_matrix": [
+        [
+          16
+        ]
+      ]
+    },
+    "smart_threshold": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "per_class": {
+        "sitting": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 16
+        }
+      },
+      "labels": [
+        "sitting"
+      ],
+      "confusion_matrix": [
+        [
+          16
+        ]
+      ]
+    },
+    "knn_k5": {
+      "macro_f1": 0.0392156862745098,
+      "accuracy": 0.0625,
+      "per_class": {
+        "sitting": {
+          "precision": 1.0,
+          "recall": 0.0625,
+          "f1": 0.11764705882352941,
+          "support": 16
+        },
+        "standing": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        },
+        "walking": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "labels": [
+        "sitting",
+        "standing",
+        "walking"
+      ],
+      "confusion_matrix": [
+        [
+          1,
+          14,
+          1
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "knn_k15": {
+      "macro_f1": 0.4482758620689655,
+      "accuracy": 0.8125,
+      "per_class": {
+        "sitting": {
+          "precision": 1.0,
+          "recall": 0.8125,
+          "f1": 0.896551724137931,
+          "support": 16
+        },
+        "walking": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "labels": [
+        "sitting",
+        "walking"
+      ],
+      "confusion_matrix": [
+        [
+          13,
+          3
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "tree_d4": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "per_class": {
+        "sitting": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 16
+        }
+      },
+      "labels": [
+        "sitting"
+      ],
+      "confusion_matrix": [
+        [
+          16
+        ]
+      ]
+    },
+    "tree_d8": {
+      "macro_f1": 0.4838709677419355,
+      "accuracy": 0.9375,
+      "per_class": {
+        "sitting": {
+          "precision": 1.0,
+          "recall": 0.9375,
+          "f1": 0.967741935483871,
+          "support": 16
+        },
+        "standing": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 0
+        }
+      },
+      "labels": [
+        "sitting",
+        "standing"
+      ],
+      "confusion_matrix": [
+        [
+          15,
+          1
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    },
+    "gaussian_nb": {
+      "macro_f1": 1.0,
+      "accuracy": 1.0,
+      "per_class": {
+        "sitting": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 16
+        }
+      },
+      "labels": [
+        "sitting"
+      ],
+      "confusion_matrix": [
+        [
+          16
+        ]
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.12.8",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "pandas": "3.1.1"
+  },
+  "git_commit": "d6d5f2b"
+}
